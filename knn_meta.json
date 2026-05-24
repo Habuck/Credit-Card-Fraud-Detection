@@ -1,0 +1,82 @@
+{
+  "model": "KNeighborsClassifier",
+  "best_k": 21,
+  "cv_roc_auc": 0.928526,
+  "test_accuracy": 0.999315,
+  "test_roc_auc": 0.948599,
+  "test_f1": 0.786885,
+  "test_precision": 0.847059,
+  "test_recall": 0.734694,
+  "confusion_matrix": [
+    [
+      56851,
+      13
+    ],
+    [
+      26,
+      72
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9995428732176451,
+      "recall": 0.9997713843556556,
+      "f1-score": 0.9996571157278378,
+      "support": 56864.0
+    },
+    "1": {
+      "precision": 0.8470588235294118,
+      "recall": 0.7346938775510204,
+      "f1-score": 0.7868852459016393,
+      "support": 98.0
+    },
+    "accuracy": 0.9993153330290369,
+    "macro avg": {
+      "precision": 0.9233008483735284,
+      "recall": 0.867232630953338,
+      "f1-score": 0.8932711808147386,
+      "support": 56962.0
+    },
+    "weighted avg": {
+      "precision": 0.9992805327648968,
+      "recall": 0.9993153330290369,
+      "f1-score": 0.9992910533837669,
+      "support": 56962.0
+    }
+  },
+  "features": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "n_features": 30,
+  "train_samples": 227845,
+  "test_samples": 56962
+}

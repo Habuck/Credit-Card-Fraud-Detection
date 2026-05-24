@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài liệu Giải thích Dự án - Credit Card Fraud Detection</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --code-bg: #1e1e1e;
+            --code-color: #d4d4d4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+        }
+
+        .highlight {
+            color: #569cd6; /* Blue for keywords */
+        }
+        .string {
+            color: #ce9178; /* Orange for strings */
+        }
+        .comment {
+            color: #6a9955; /* Green for comments */
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Hệ thống Nhận diện Giao dịch Bất thường</h1>
+    <p>Giải thích toàn bộ kiến trúc, thuật toán và mã nguồn (Code) một cách dễ hiểu nhất.</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>1. Tổng quan Dự án (Project Overview)</h2>
+        <p>Đây là một hệ thống <strong>Giả lập Ứng dụng Ngân hàng</strong> tích hợp Trí tuệ nhân tạo (AI) để phát hiện và ngăn chặn các giao dịch lừa đảo (Fraud Detection) theo thời gian thực (Real-time).</p>
+        <p>Hệ thống không đánh giá dựa trên tên hay tài khoản người dùng, mà đánh giá dựa trên <strong>Hành vi giao dịch toán học</strong> (gồm 30 thông số: Thời gian, Số tiền, và 28 biến số ẩn V1-V28).</p>
+    </section>
+
+    <section>
+        <h2>2. Các Thuật toán AI được sử dụng</h2>
+        <p>Hệ thống sử dụng một mô hình kết hợp (Hybrid) giữa AI và Luật cứng, bao gồm 4 thành phần:</p>
+        <ul>
+            <li><strong>Random Forest (Rừng ngẫu nhiên):</strong> Xây dựng hàng trăm "cây quyết định". Mỗi cây tự suy luận một quy luật riêng từ 30 thông số, sau đó tất cả các cây sẽ "bầu chọn". Nếu đa số chọn là Lừa đảo, giao dịch bị chặn. Ưu điểm: Cực kỳ chính xác và ổn định.</li>
+            <li><strong>K-Nearest Neighbors (KNN - K láng giềng gần nhất):</strong> Khi có giao dịch mới, nó sẽ so sánh với các giao dịch trong quá khứ. Nó tìm ra 21 giao dịch giống nhất. Nếu các giao dịch giống nó nhất từng là lừa đảo, nó sẽ kết luận giao dịch này cũng là lừa đảo. Ưu điểm: Trực quan, tìm kiếm theo cụm hành vi.</li>
+            <li><strong>Ensemble (Soft Voting - Gộp mô hình):</strong> Là sự kết hợp của RF và KNN. Nó lấy xác suất dự đoán của RF cộng với KNN rồi chia đôi để ra kết quả trung bình. Sự kết hợp này giúp triệt tiêu điểm mù của từng mô hình đơn lẻ.</li>
+            <li><strong>Rule-based Engine (Hệ thống luật cứng):</strong> Các chuyên gia thêm vào bộ luật cứng: <em>Ví dụ: Bất cứ giao dịch nào chuyển trên 500 triệu VNĐ đều tự động bị đánh dấu là FRAUD 99.9% mà không cần hỏi AI.</em></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Giải thích luồng dữ liệu (Kiến trúc hệ thống)</h2>
+        <div class="alert">
+            <strong>Trình tự hoạt động khi bạn ấn "Chuyển khoản":</strong><br>
+            1. <strong>Frontend (HTML/JS):</strong> Trình duyệt web thu thập số tiền bạn nhập, tự động sinh ra 29 thông số hành vi giả lập (V1-V28, Time) để làm dữ liệu nền.<br>
+            2. <strong>Backend (app.py):</strong> Gửi 30 con số này tới Server Flask qua cổng API <code>/api/predict</code>.<br>
+            3. <strong>AI Inference:</strong> Server chạy bộ lọc Luật Cứng (Rule-based). Nếu qua được, nó đưa 30 con số vào Mô hình AI đã load sẵn trên RAM.<br>
+            4. <strong>Database (SQLite):</strong> Lưu toàn bộ chi tiết giao dịch và kết quả phán đoán của AI vào cơ sở dữ liệu để làm lịch sử.<br>
+            5. <strong>Response:</strong> Trả về kết quả <code>SAFE</code> hoặc <code>FRAUD</code> cho Frontend hiển thị thông báo Đỏ/Xanh.
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Giải thích Mã nguồn (Code Detail)</h2>
+
+        <h3>A. File Huấn luyện AI: <code>train_model.py</code> & <code>train_knn.py</code></h3>
+        <p>Hai file này là công cụ chạy 1 lần ở Backend để "dạy" AI học từ hàng trăm ngàn dòng dữ liệu (file <code>creditcard.csv</code>).</p>
+        <pre><code><span class="comment"># Bước 1: Đọc dữ liệu từ file CSV</span>
+df = pd.read_csv(<span class="string">'creditcard.csv'</span>)
+X = df.drop(<span class="string">'Class'</span>, axis=1) <span class="comment"># Bỏ cột Kết quả đi để làm đề bài (30 thông số)</span>
+y = df[<span class="string">'Class'</span>]              <span class="comment"># Cột Kết quả (0: An toàn, 1: Lừa đảo) làm đáp án</span>
+
+<span class="comment"># Bước 2: Chuẩn hóa dữ liệu (StandardScaler)</span>
+<span class="comment"># Máy tính không thích số quá to (như số tiền) và số quá nhỏ (như thời gian).</span>
+<span class="comment"># Nên phải "co giãn" mọi con số về cùng tỷ lệ.</span>
+pipeline = Pipeline([
+    (<span class="string">'scaler'</span>, StandardScaler()),
+    (<span class="string">'classifier'</span>, RandomForestClassifier(n_estimators=100))
+])
+
+<span class="comment"># Bước 3: Dạy AI (Fit) và lưu file (Dump)</span>
+pipeline.fit(X_train, y_train) <span class="comment"># Quá trình này AI học quy luật</span>
+joblib.dump(pipeline, <span class="string">'rf_model.pkl'</span>) <span class="comment"># Đóng gói "Bộ não" thành 1 file .pkl để app.py xài</span></code></pre>
+
+        <h3>B. File Backend Core: <code>app.py</code></h3>
+        <p>Đây là trái tim của hệ thống, được viết bằng Python (Framework Flask). Nó chạy server web và xử lý logic.</p>
+        <pre><code><span class="comment"># --- 1. Nạp (Load) AI vào RAM ngay khi bật Server ---</span>
+ml_rf = joblib.load(<span class="string">"rf_model.pkl"</span>)  <span class="comment"># Nạp não Random Forest</span>
+ml_knn = joblib.load(<span class="string">"knn_model.pkl"</span>) <span class="comment"># Nạp não KNN</span>
+
+<span class="comment"># --- 2. Hàm Dự đoán (Core Logic) ---</span>
+<span class="highlight">def</span> _predict(feats, uid, amt=None, model_name=<span class="string">"random_forest"</span>):
+    <span class="comment"># Cho cả 2 AI làm bài tập (trả về dự đoán và xác suất %)</span>
+    rf_pred, rf_prob = _run_model(ml_rf, feats)
+    knn_pred, knn_prob = _run_model(ml_knn, feats)
+    
+    <span class="comment"># Gộp 2 mô hình (Ensemble Soft Voting)</span>
+    <span class="highlight">if</span> model_name == <span class="string">"ensemble"</span>:
+        primary_prob = (rf_prob + knn_prob) / 2.0 <span class="comment"># Chia trung bình cộng</span>
+        primary_pred = 1 <span class="highlight">if</span> primary_prob > 0.5 <span class="highlight">else</span> 0
+        
+    <span class="comment"># HỆ THỐNG LUẬT CỨNG (Rule-based Engine)</span>
+    <span class="comment"># Nếu số tiền > 500 củ => Dẹp AI sang 1 bên, bắt luôn là FRAUD!</span>
+    <span class="highlight">if</span> amt >= 500_000_000:
+        primary_pred = 1
+        primary_prob = 0.999
+        model_name = <span class="string">"ensemble + RULE"</span>
+
+    <span class="comment"># Lưu xuống Database SQLite</span>
+    cur.execute(<span class="string">"INSERT INTO transactions (features, is_fraud, ...) VALUES (...)"</span>)
+    <span class="highlight">return</span> {<span class="string">"is_fraud"</span>: fraud, <span class="string">"probability"</span>: primary_prob}</code></pre>
+
+        <h3>C. File Frontend: <code>static/account-balance.html</code></h3>
+        <p>Giao diện người dùng. Có mã Javascript (JS) gọi API về server Python.</p>
+        <pre><code><span class="comment">// Sự kiện khi ấn nút "Chuyển khoản"</span>
+<span class="highlight">async function</span> submitTransfer() {
+    <span class="highlight">const</span> amount = document.getElementById(<span class="string">"transfer-amount"</span>).value;
+    
+    <span class="comment">// Sinh ngẫu nhiên 30 hành vi ảo để thử thách AI</span>
+    <span class="highlight">const</span> features = [];
+    <span class="highlight">for</span> (<span class="highlight">let</span> j = 0; j < 30; j++) {
+        features.push(Math.random() * 10 - 5);
+    }
+
+    <span class="comment">// Gửi yêu cầu (POST Request) lên Server Python</span>
+    <span class="highlight">const</span> res = <span class="highlight">await</span> fetch(<span class="string">"/api/predict"</span>, {
+        method: <span class="string">"POST"</span>,
+        body: JSON.stringify({ features: features, amount: amount, model: <span class="string">"ensemble"</span> })
+    });
+    
+    <span class="highlight">const</span> data = <span class="highlight">await</span> res.json();
+    
+    <span class="comment">// Đọc kết quả từ Server trả về</span>
+    <span class="highlight">if</span> (data.is_fraud) {
+        hiển_thị_thông_báo_chặn(<span class="string">"Giao dịch bị chặn!"</span>);
+    } <span class="highlight">else</span> {
+        hiển_thị_thông_báo_thành_công(<span class="string">"Chuyển tiền thành công!"</span>);
+    }
+}</code></pre>
+    </section>
+
+</div>
+
+</body>
+</html>
